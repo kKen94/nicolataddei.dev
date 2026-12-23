@@ -1,6 +1,12 @@
 import { test as base, expect } from '@playwright/test';
 
 /**
+ * A warning of Firefox about the code that the tests themselves run in the page, to which it gives this name. One of
+ * them comes when a test looks at a page that is still loading.
+ */
+const ABOUT_THE_TESTS = /^\[JavaScript Warning: .*\{file: "debugger eval code" line: \d+\}\]$/s;
+
+/**
  * The tests' own `test`, with two checks on in every one: no request leaves for another site, and the browser has
  * nothing to complain about, such as an error of the script, a missing file, or something the security policy stops.
  */
@@ -26,7 +32,7 @@ export const test = base.extend<{ noInternet: undefined; noComplaints: undefined
       const complaints: string[] = [];
       page.on('pageerror', ({ message }) => complaints.push(message));
       page.on('console', message => {
-        if (['error', 'warning'].includes(message.type())) {
+        if (['error', 'warning'].includes(message.type()) && !ABOUT_THE_TESTS.test(message.text())) {
           complaints.push(message.text());
         }
       });
