@@ -1,0 +1,33 @@
+/* A bento of tiles in the colours of the NT logo: amber in a few strengths, navy for the ink, teal and green only in the drawings. */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#fffdf9, #12152a);
+  --tile: light-dark(#fbeed5, #1e2340);
+  --soft: light-dark(#f9e2b6, #2a3054);
+  --fold: #f7d497;
+  --strong: #f3c26b;
+  --night: light-dark(#1c2033, #2c3462);
+  --ink: light-dark(#1c2033, #f2f3fa);
+  --muted: light-dark(#5b5a5f, #b4bad3);
+  --rule: light-dark(#1c203326, #f2f3fa2b);
+  --on-strong: #1c2033;
+  --beam: light-dark(#f7d497, #1e2340);
+  --beam-end: light-dark(#f3c26b, #2a3054);
+  --second: light-dark(#f7d497, #3a4170);
+  --key: light-dark(#1c2033, #1cb9b5);
+  --lever: light-dark(#0a7f7b, #1cb9b5);
+  --teal: #1cb9b5;
+  --green: #8cc63f;
+  --p: clamp(8px, 1vw, 16px);
+  --g: clamp(8px, 0.85vw, 14px);
+  --r: clamp(16px, 1.4vw, 22px);
+  --pad: clamp(18px, 1.95vw, 32px);
+  --page: min(100vw - 2 * var(--p), 1680px);
+  --photo: calc(var(--page) * 0.335);
+  --tower: max(calc(var(--page) * 0.235), min(326px, calc(var(--page) * 0.26)));
+  --bar: 3.75rem;
+  --name: min((var(--page) - 2 * var(--pad)) / 6.6, max(96px, 34svh - 112px));
+  --name-h: calc(var(--name) * 1.03);
+  --smooth: cubic-bezier(0.22, 0.8, 0.2, 1);
+}

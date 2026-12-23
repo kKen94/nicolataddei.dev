@@ -1,0 +1,96 @@
+/* The spare part: an outline that follows its two centres */
+.part {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.part path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.part .dot {
+  fill: var(--ink);
+  opacity: 0.28;
+}
+
+.part .outline {
+  fill: var(--strong);
+  stroke-width: 3;
+}
+
+.part .bore {
+  fill: var(--soft);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.part .axes {
+  stroke-dasharray: 16 5 3 5;
+  opacity: 0.55;
+}
+
+.part .levers {
+  stroke: var(--lever);
+  stroke-width: 2.5;
+}
+
+.part .ends {
+  fill: var(--soft);
+  stroke: var(--lever);
+  stroke-width: 2.5;
+}
+
+.part .tip {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.part .value {
+  fill: var(--ink);
+  font-size: 19px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
+.knob {
+  cursor: grab;
+  touch-action: none;
+}
+
+.knob:active {
+  cursor: grabbing;
+}
+
+.knob circle {
+  fill: var(--teal);
+  stroke: #1c2033;
+  stroke-width: 3;
+}
+
+.knob .grab {
+  fill: #0000;
+  stroke: none;
+}
+
+.knob .halo {
+  fill: var(--teal);
+  stroke: none;
+  opacity: 0.3;
+}
+
+.knob:focus-visible {
+  outline: none;
+}
+
+.knob:focus-visible .halo {
+  opacity: 1;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}

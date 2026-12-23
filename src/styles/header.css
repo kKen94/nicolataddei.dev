@@ -1,0 +1,79 @@
+/* Name and menu: once the page scrolls, only the menu row stays */
+.beam {
+  position: sticky;
+  z-index: 10;
+  top: calc(6px - var(--name-h));
+  border-radius: var(--r);
+  background: linear-gradient(90deg, var(--beam) calc(100% - var(--tower)), var(--beam-end) 0);
+}
+
+/* One line, as tall as `--name-h`: the margin takes back the room under the letters, where this name has none. It has no
+   height of its own, so it grows for who puts more space between the letters or the lines. */
+h1 {
+  margin-bottom: -0.14em;
+  padding-left: var(--pad);
+  overflow-wrap: anywhere;
+  font-size: var(--name);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1.17;
+  letter-spacing: -0.035em;
+  text-indent: -0.05em;
+}
+
+h1 b {
+  font-weight: 900;
+  color: light-dark(#1c2033, #f3c26b);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 38px);
+  height: var(--bar);
+  padding-inline: var(--pad);
+  font-weight: 650;
+}
+
+nav a {
+  flex: none;
+  padding-block: 11px;
+  text-decoration: none;
+  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 8px) / 0 2px no-repeat;
+  transition: background-size 0.4s var(--smooth);
+}
+
+nav a:not(.mark, .flag):is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+}
+
+.mark svg {
+  width: 32px;
+  fill: currentcolor;
+}
+
+.cv {
+  margin-left: auto;
+}
+
+.flag {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -8px -9px;
+  padding: 0;
+  background: none;
+}
+
+.flag svg {
+  width: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px light-dark(#1c20332e, #f2f3fa3d);
+  transition: transform 0.45s var(--smooth);
+}
+
+.flag:is(:hover, :focus-visible) svg {
+  transform: rotate(-8deg) scale(1.16);
+}

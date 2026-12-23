@@ -1,0 +1,38 @@
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* High contrast takes away the plain backgrounds. The menu has to hide what passes behind it, the map has light words
+   and keeps its night, and the problem picked has to stand out. */
+@media (forced-colors: active) {
+  .beam {
+    background: canvas;
+  }
+
+  .map {
+    background: var(--night);
+    forced-color-adjust: none;
+  }
+
+  .lab input:checked {
+    border-color: highlight;
+    background: highlight;
+  }
+}
+
+@media print {
+  .beam {
+    position: static;
+  }
+
+  *,
+  ::before {
+    animation: none !important;
+  }
+}

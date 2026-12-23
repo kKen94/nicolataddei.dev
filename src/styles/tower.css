@@ -1,0 +1,90 @@
+/* Jobs as tiles of a tower, each as tall as the time it lasted */
+.tower {
+  grid-area: tower;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+}
+
+.tower li {
+  flex: var(--months) 1 0;
+}
+
+.tower .tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: 2px 12px;
+  height: 100%;
+  min-height: 50px;
+  padding: clamp(12px, 1.1vw, 18px) var(--pad);
+  overflow: clip;
+  line-height: 1.3;
+}
+
+.tower b {
+  font-size: clamp(0.96875rem, 1.2vw, 1.125rem);
+  font-weight: 800;
+}
+
+.tower span,
+.tower em {
+  font-size: 0.96875rem;
+}
+
+.tower li:nth-child(1) .tile {
+  grid-template-rows: auto 1fr auto;
+  background: var(--strong);
+  color: var(--on-strong);
+  padding-block: var(--pad);
+}
+
+.tower li:nth-child(2) .tile {
+  background: var(--second);
+}
+
+.tower li:nth-child(3) .tile {
+  background: var(--soft);
+}
+
+/* With `li`, as heavy as the three colours above: it comes after them, so it wins on every tile */
+.tower li .tile:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.tower li:nth-child(1) b {
+  grid-column: 1 / -1;
+  font-size: clamp(1.25rem, 1.75vw, 1.6875rem);
+  font-stretch: 106%;
+  line-height: 1.12;
+}
+
+.tower li:nth-child(1) span {
+  grid-column: 1 / -1;
+  margin-bottom: auto;
+}
+
+.tower .length {
+  grid-column: 1 / -1;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 300;
+  text-align: left;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tower .length i {
+  display: inline-block;
+  margin-right: 0.9em;
+}
+
+.tower .length strong {
+  display: block;
+  margin-bottom: 0.06em;
+  font-size: 3.5em;
+  font-weight: 900;
+  font-stretch: 116%;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}

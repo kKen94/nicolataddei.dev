@@ -1,0 +1,8 @@
+/* Sections */
+section[id] {
+  margin-top: clamp(64px, 8vw, 128px);
+}
+
+section[id] > h2 {
+  margin-bottom: clamp(22px, 2.6vw, 42px);
+}

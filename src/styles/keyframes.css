@@ -1,0 +1,316 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from {
+      font-weight: 540;
+    }
+  }
+
+  @keyframes heavier {
+    from {
+      font-weight: 250;
+    }
+  }
+
+  @keyframes hands {
+    from {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes across {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes down {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+  }
+
+  @keyframes stone {
+    from {
+      opacity: 0;
+      transform: translate(var(--x), var(--y));
+    }
+  }
+
+  @keyframes spec {
+    from {
+      transform: translateX(-122px);
+    }
+  }
+
+  @keyframes sdk {
+    0% {
+      transform: translateX(-244px);
+      animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+    }
+
+    42%,
+    52% {
+      transform: translateX(-122px);
+      animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+    }
+
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes travel {
+    0% {
+      stroke-dashoffset: 9;
+      opacity: 1;
+    }
+
+    99% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes receive {
+    from {
+      fill: var(--fold);
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes copy {
+    from {
+      transform: translate(var(--x), var(--y)) scale(2.17);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 100;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes load {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes checked {
+    from {
+      background: #d9a445;
+    }
+  }
+
+  @keyframes come {
+    0% {
+      opacity: 0;
+      transform: translate(var(--x, 0), var(--y, 0));
+    }
+
+    25% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pass {
+    0% {
+      opacity: 0;
+      transform: translate(var(--x, 0), var(--y, 0));
+    }
+
+    15%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  @keyframes through {
+    0% {
+      opacity: 0;
+      transform: translate(var(--x), var(--y));
+    }
+
+    4% {
+      opacity: 1;
+    }
+
+    16%,
+    78% {
+      transform: none;
+    }
+
+    96% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(var(--u), var(--v));
+    }
+  }
+
+  @keyframes slide {
+    from {
+      transform: translate(var(--x), var(--y));
+    }
+  }
+
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes gone {
+    from {
+      opacity: 1;
+    }
+  }
+
+  @keyframes done {
+    from {
+      fill: #c3ad83;
+    }
+  }
+
+  @keyframes lit {
+    from {
+      fill: #2b335e;
+    }
+  }
+
+  @keyframes named {
+    25%,
+    55% {
+      color: var(--strong);
+    }
+  }
+
+  @keyframes stopped {
+    0% {
+      opacity: 0;
+      transform: translateX(-34px);
+    }
+
+    45% {
+      opacity: 1;
+      transform: translateX(11px);
+    }
+
+    70% {
+      transform: translateX(-7px);
+    }
+  }
+
+  @keyframes welcome {
+    0% {
+      opacity: 0;
+      transform: translateX(-118px);
+    }
+
+    20% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 30;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spent {
+    from {
+      fill: var(--teal);
+    }
+  }
+
+  @keyframes lower {
+    from {
+      transform: translateY(-46px);
+    }
+  }
+
+  @keyframes warm {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+
+  @keyframes flash {
+    7%,
+    93% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes tint {
+    from {
+      fill: var(--good);
+    }
+  }
+}

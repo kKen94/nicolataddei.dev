@@ -1,0 +1,253 @@
+/* A system to break: the problem picked plays its story, and what has no part in it steps back */
+.lab {
+  --good: #1cb9b5;
+  --bad: #ff8a73;
+  --pale: #c6cce4;
+
+  display: grid;
+  gap: clamp(14px, 1.5vw, 24px) clamp(24px, 3.4vw, 60px);
+  grid-template: 'head map' auto 'list map' 1fr / minmax(0, 5fr) minmax(0, 7.6fr);
+}
+
+.lab header {
+  grid-area: head;
+}
+
+.lab h3,
+.bridge h3,
+.home h3 {
+  font-size: clamp(1.875rem, 3.5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+}
+
+.lab header p,
+.bridge header p {
+  max-width: 36em;
+  margin-top: 12px;
+}
+
+.lab header p,
+.lab span,
+.lab small {
+  color: var(--pale);
+}
+
+.lab fieldset {
+  grid-area: list;
+  border: 0;
+}
+
+.lab label {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 1px 14px;
+  align-items: baseline;
+  padding-block: 11px;
+  border-top: 1px solid #ffffff2b;
+  cursor: pointer;
+}
+
+.lab label b {
+  font-weight: 750;
+  transition: color 0.3s;
+}
+
+.lab label span {
+  grid-column: 2 / -1;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.lab small {
+  font-size: 0.90625rem;
+}
+
+.lab input {
+  appearance: none;
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 2px solid var(--pale);
+  border-radius: 50%;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.lab input:checked {
+  border-color: var(--strong);
+  background: var(--strong);
+  box-shadow: inset 0 0 0 3px var(--night);
+}
+
+.lab input:focus-visible {
+  outline-color: #f2f3fa;
+}
+
+.lab :checked + b {
+  color: var(--strong);
+}
+
+.map {
+  grid-area: map;
+  align-self: center;
+  width: 100%;
+  height: auto;
+}
+
+.map text {
+  fill: #1c2033;
+  font-size: 21px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.map .pale {
+  fill: var(--pale);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.map .small {
+  font-size: 17px;
+}
+
+.map .start {
+  text-anchor: start;
+}
+
+.map .end {
+  text-anchor: end;
+}
+
+.p {
+  fill: #fbeed5;
+}
+
+.f {
+  fill: var(--fold);
+}
+
+.b {
+  fill: var(--bad);
+}
+
+.off {
+  fill: #465082;
+}
+
+.g.lid {
+  fill: #aad974;
+}
+
+.link,
+.track,
+.good,
+.bad,
+.x {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.link {
+  stroke: var(--pale);
+  stroke-width: 3;
+  opacity: 0.5;
+}
+
+.track {
+  stroke: var(--pale);
+  stroke-width: 2;
+}
+
+.good {
+  stroke: var(--good);
+}
+
+.bad {
+  stroke: var(--bad);
+}
+
+.x {
+  stroke: #1c2033;
+  stroke-width: 3.5;
+}
+
+.tint,
+.rise-up {
+  fill: var(--green);
+}
+
+.grow {
+  stroke-dasharray: 100 100;
+}
+
+.ground {
+  fill: var(--night);
+}
+
+.plan {
+  fill: var(--night);
+  stroke: var(--pale);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 7;
+}
+
+.code {
+  fill: #1c20334d;
+}
+
+.done {
+  fill: #158f8c;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lit {
+  stroke: var(--fold);
+}
+
+.gone,
+.pass,
+.flash,
+.through {
+  opacity: 0;
+}
+
+.node,
+.link {
+  transition: opacity 0.5s;
+}
+
+.story {
+  display: none;
+}
+
+.lab:has([value='drop']:checked) .story.drop,
+.lab:has([value='flood']:checked) .story.flood,
+.lab:has([value='crowd']:checked) .story.crowd,
+.lab:has([value='stop']:checked) .story.stop,
+.lab:has([value='compute']:checked) .story.compute,
+.lab:has([value='design']:checked) .story.design,
+.lab:has([value='copies']:checked) .story.copies,
+.lab:has([value='lost']:checked) .story.lost {
+  display: block;
+}
+
+.lab:has([value='drop']:checked) :is(.node, .link):not(.drop),
+.lab:has([value='flood']:checked) :is(.node, .link):not(.flood),
+.lab:has([value='crowd']:checked) :is(.node, .link):not(.crowd),
+.lab:has([value='stop']:checked) :is(.node, .link):not(.stop),
+.lab:has([value='compute']:checked) :is(.node, .link):not(.compute),
+.lab:has([value='design']:checked) :is(.node, .link):not(.design),
+.lab:has([value='copies']:checked) :is(.node, .link):not(.copies),
+.lab:has([value='lost']:checked) :is(.node, .link):not(.lost) {
+  opacity: 0.34;
+}

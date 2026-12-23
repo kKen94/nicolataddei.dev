@@ -1,0 +1,23 @@
+/* The styles of the page. The order matters: at the same weight, what comes later wins. */
+@import url('./font.css');
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./tiles.css');
+@import url('./header.css');
+@import url('./first.css');
+@import url('./tower.css');
+@import url('./sections.css');
+@import url('./experience.css');
+@import url('./cards.css');
+@import url('./lab.css');
+@import url('./home.css');
+@import url('./bridge.css');
+@import url('./spare-part.css');
+@import url('./drawings.css');
+@import url('./projects.css');
+@import url('./skills.css');
+@import url('./contact.css');
+@import url('./small-screens.css');
+@import url('./motion.css');
+@import url('./keyframes.css');
+@import url('./preferences.css');

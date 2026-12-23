@@ -1,0 +1,28 @@
+/* A drawing, a title and a few words */
+.card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.card h3 {
+  padding-top: 24px;
+}
+
+.card p {
+  margin-top: 8px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-weight: 650;
+}
+
+.links a {
+  padding-block: 10px;
+}
+
+.links a:hover {
+  text-decoration-thickness: 3px;
+}

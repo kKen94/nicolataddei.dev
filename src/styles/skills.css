@@ -1,0 +1,46 @@
+/* Skills: the weight of a word says how much it is used today */
+.skills > p {
+  color: var(--muted);
+}
+
+.skills strong {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.skills dl {
+  margin-top: 24px;
+}
+
+.skills dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 4px var(--pad);
+  align-items: baseline;
+  padding-block: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.skills dl div:last-child {
+  padding-bottom: 0;
+}
+
+.skills dd {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.35vw, 2.3125rem);
+  font-weight: 250;
+  line-height: 1.26;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+.skills dd span {
+  display: inline-grid;
+}
+
+.skills dd span::after {
+  content: attr(data-word);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}

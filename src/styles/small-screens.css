@@ -1,0 +1,344 @@
+@media (width <= 69.9375em) {
+  :root {
+    --photo: calc(var(--page) * 0.44);
+    --tower: calc(var(--page) * 0.3);
+  }
+
+  .first {
+    min-height: 30rem;
+    grid-template:
+      'title title photo' minmax(320px, auto) 'facts talk photo' minmax(190px, auto)
+      'tower tower tower' auto / minmax(0, 1fr) minmax(0, 1fr) var(--photo);
+  }
+
+  .tower {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tower li {
+    min-height: 92px;
+  }
+
+  .tower .length strong {
+    display: inline;
+    font-size: 1.6em;
+  }
+
+  .w5,
+  .w6,
+  .w7,
+  .w8,
+  #earlier {
+    grid-column: 1 / -1;
+  }
+
+  .w4,
+  .w3 {
+    grid-column: span 6;
+  }
+
+  .lab {
+    grid-template: 'head' auto 'map' auto 'list' auto / minmax(0, 1fr);
+  }
+
+  .home {
+    grid-template: 'head' auto 'house' auto 'list' auto / minmax(0, 1fr);
+  }
+
+  .house {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .lab fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .bridge ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .year-2019 .part {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
+@media (width <= 69.9375em) and (width >= 40em) {
+  .card.last {
+    grid-column: 1 / -1;
+    grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(2 * var(--pad) + var(--g));
+  }
+
+  .card.last .art {
+    grid-row: 1 / span 3;
+  }
+
+  .card.last h3 {
+    padding-top: 12px;
+  }
+
+  .facts,
+  .talk {
+    padding: 18px;
+  }
+
+  .title p + p {
+    font-size: 0.96875rem;
+    line-height: 1.42;
+  }
+}
+
+@media (width <= 47.4375em) {
+  .mark {
+    display: none;
+  }
+
+  nav {
+    gap: 13px;
+    font-size: 1rem;
+  }
+}
+
+@media (width <= 39.9375em) {
+  :root {
+    --name: 23.8vw;
+    --name-h: calc(var(--name) * 1.93);
+    --photo: var(--page);
+    --tower: 36vw;
+    --bar: 3.5rem;
+  }
+
+  body {
+    font-size: 1.03125rem;
+  }
+
+  h1 {
+    margin-bottom: 0;
+    padding-block: 0.17em 0.04em;
+    line-height: 0.86;
+  }
+
+  h1 b,
+  h1 span {
+    display: block;
+  }
+
+  nav {
+    justify-content: space-between;
+    gap: 0;
+    max-width: 460px;
+    font-size: clamp(min(0.78125rem, 4.2vw), 3.6vw, 1.03125rem);
+  }
+
+  .cv {
+    display: none;
+  }
+
+  .flag {
+    position: absolute;
+    top: calc(var(--name) * 1.47 - 22px);
+    right: var(--pad);
+    margin: 0 -8px 0 0;
+  }
+
+  .beam:has(.flag:focus-visible) {
+    top: 6px;
+  }
+
+  .first {
+    min-height: 0;
+    grid-template:
+      'photo photo' min(108vw, 62svh) 'title title' auto 'facts talk' auto 'tower tower' auto / minmax(0, 1.12fr)
+      minmax(0, 1fr);
+  }
+
+  .photo {
+    --t: 34px;
+  }
+
+  h2 {
+    font-size: 8.9vw;
+  }
+
+  .tower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tower :is(li, .tile) {
+    min-height: 0;
+  }
+
+  .tower li:nth-child(1) .tile {
+    row-gap: 10px;
+  }
+
+  .title .arch {
+    flex: none;
+    max-height: none;
+    align-self: flex-start;
+    width: 150px;
+    margin-bottom: 20px;
+  }
+
+  .talk {
+    min-height: 190px;
+  }
+
+  .grid > * {
+    grid-column: 1 / -1;
+  }
+
+  #contact .grid > * {
+    grid-column: span 6;
+  }
+
+  .job .when {
+    padding-bottom: 18px;
+  }
+
+  .lab fieldset,
+  #enel dl,
+  .home ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact h2 {
+    white-space: normal;
+  }
+
+  #enel dl div + div {
+    margin-top: 16px;
+  }
+
+  .bridge ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* On a phone the map moves to the place of the problem, and stays in sight above the list. Its background is a picture
+     of one colour: from a plain one, Safari on an iPhone would paint the bar at the bottom of the screen, and keep it. */
+  .map {
+    position: sticky;
+    z-index: 1;
+    top: calc(var(--bar) + 6px);
+    width: calc(100% + 2 * var(--pad));
+    max-width: none;
+    margin-inline: calc(-1 * var(--pad));
+    aspect-ratio: 8 / 6;
+    background: linear-gradient(var(--night), var(--night));
+  }
+
+  .world {
+    transform: translate(480px, 302px) scale(var(--k)) translate(calc(-1px * var(--x)), calc(-1px * var(--y)));
+    transition: transform 0.9s var(--smooth);
+  }
+
+  .lab {
+    --k: 1.6;
+    --x: 240;
+    --y: 332;
+  }
+
+  .lab:has([value='flood']:checked) {
+    --y: 256;
+  }
+
+  .lab:has([value='stop']:checked) {
+    --k: 1.42;
+    --x: 654;
+    --y: 358;
+  }
+
+  .lab:has([value='compute']:checked) {
+    --k: 1.42;
+    --y: 398;
+  }
+
+  .lab:has([value='crowd']:checked) {
+    --k: 1;
+    --x: 406;
+    --y: 302;
+  }
+
+  .lab:has([value='lost']:checked) {
+    --k: 1.06;
+    --x: 612;
+    --y: 286;
+  }
+
+  .lab:has(:is([value='crowd'], [value='lost']):checked) .map {
+    text {
+      font-size: 24px;
+    }
+
+    .pale {
+      font-size: 21px;
+    }
+
+    .crowd .pale {
+      font-size: 26px;
+    }
+  }
+
+  .lab:has([value='design']:checked) {
+    --k: 1.85;
+    --x: 578;
+    --y: 134;
+  }
+
+  .lab:has([value='copies']:checked) {
+    --k: 1.4;
+    --x: 694;
+    --y: 350;
+  }
+}
+
+@media (width <= 21.8125em) {
+  nav [href='#skills'] {
+    display: none;
+  }
+}
+
+/* No phone is this narrow: it is one whose text somebody has made much larger. What was side by side goes in a column. */
+@media (width <= 17em) {
+  body {
+    overflow-wrap: anywhere;
+  }
+
+  .first {
+    grid-template: 'photo' min(108vw, 62svh) 'title' auto 'facts' auto 'talk' auto 'tower' auto / minmax(0, 1fr);
+  }
+
+  .bridge ol,
+  .tower .tile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .way {
+    flex-wrap: wrap;
+  }
+
+  .lab label {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .lab small {
+    grid-column: 2;
+  }
+
+  #contact .grid > * {
+    grid-column: 1 / -1;
+  }
+}

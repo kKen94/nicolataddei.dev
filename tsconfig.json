@@ -1,0 +1,25 @@
+/* Every TypeScript file of the repository. Node runs these files as they are, by taking the types out: */
+/* `erasableSyntaxOnly` and `verbatimModuleSyntax` keep the code to what that allows. Nothing is emitted. */
+{
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "target": "ESNext",
+    "lib": ["ES2025", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", "dist", "coverage", "playwright-report", "test-results"]
+}

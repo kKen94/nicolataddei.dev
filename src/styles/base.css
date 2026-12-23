@@ -1,0 +1,103 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari on a phone knows only this name */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: var(--p) 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.5 'Mona Sans',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+body > :not(.skip) {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+main,
+main :is([id], a, input, .knob) {
+  scroll-margin-top: calc(var(--bar) + 28px);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+i,
+em,
+s {
+  font-style: normal;
+  text-decoration: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--teal);
+  color: #1c2033;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.skip {
+  position: absolute;
+  z-index: 20;
+  top: -90px;
+  left: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.skip:focus {
+  top: 16px;
+}

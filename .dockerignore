@@ -1,0 +1,4 @@
+# The image takes the build and the configuration of the server: nothing else reaches it, whatever the folder holds.
+*
+!dist
+!nginx/site.conf

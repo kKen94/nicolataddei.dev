@@ -1,0 +1,80 @@
+/* The jobs */
+.when {
+  font-size: clamp(1.5625rem, 2.7vw, 2.6875rem);
+  font-weight: 200;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.post-name {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+}
+
+.job .when {
+  margin-bottom: auto;
+  padding-bottom: 40px;
+}
+
+.job p:last-child:not(.when) {
+  margin-top: 12px;
+}
+
+.job .summary {
+  margin-top: 16px;
+  font-size: clamp(1.125rem, 1.55vw, 1.4375rem);
+  line-height: 1.42;
+}
+
+.year-2020 {
+  background: var(--second);
+}
+
+.year-2019 {
+  grid-row: span 2;
+  background: var(--soft);
+}
+
+.year-2019 .when {
+  padding-bottom: 0;
+}
+
+#enel h3 {
+  font-size: clamp(1.75rem, 3.5vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+#enel .summary {
+  max-width: 34em;
+}
+
+#enel :is(.post-name, dd) {
+  color: #3d3a3c;
+}
+
+#enel .when {
+  padding-bottom: clamp(18px, 2.2vw, 36px);
+}
+
+#enel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(18px, 2.4vw, 40px);
+  margin-top: clamp(20px, 2.2vw, 34px);
+}
+
+#enel dl div {
+  padding-top: 13px;
+  border-top: 1.5px solid #1c203340;
+}
+
+#enel dl div:nth-child(n + 3) {
+  margin-top: 20px;
+}

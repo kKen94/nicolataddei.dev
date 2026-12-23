@@ -1,0 +1,161 @@
+/* The home in section: a room for each thing that keeps it running, and its line lights it */
+.home {
+  --pale: #c6cce4;
+  --bad: #ff8a73;
+
+  display: grid;
+  gap: clamp(14px, 1.7vw, 28px) clamp(24px, 3.4vw, 60px);
+  grid-template: 'house head' auto 'house list' 1fr / minmax(0, 6.6fr) minmax(0, 7fr);
+}
+
+.home header {
+  grid-area: head;
+}
+
+.home header p {
+  max-width: 36em;
+  margin-top: 12px;
+}
+
+.home :is(p, span) {
+  color: var(--pale);
+}
+
+.home ul {
+  grid-area: list;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(18px, 2.4vw, 40px);
+}
+
+.home li {
+  padding-block: 12px;
+  border-top: 1px solid #ffffff2b;
+}
+
+.home li b {
+  display: block;
+  font-weight: 750;
+  transition: color 0.3s;
+}
+
+.home li span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.home li:hover b {
+  color: var(--strong);
+}
+
+.house {
+  grid-area: house;
+  align-self: center;
+  width: 100%;
+  height: auto;
+}
+
+.house .i {
+  fill: #1c2033;
+}
+
+.room {
+  transition: opacity 0.4s;
+}
+
+.home:has(li.security:hover) .room:not(.security),
+.home:has(li.private:hover) .room:not(.private),
+.home:has(li.available:hover) .room:not(.available),
+.home:has(li.watched:hover) .room:not(.watched),
+.home:has(li.power:hover) .room:not(.power),
+.home:has(li.containers:hover) .room:not(.containers),
+.home:has(li.storage:hover) .room:not(.storage),
+.home:has(li.automation:hover) .room:not(.automation) {
+  opacity: 0.3;
+}
+
+.moon {
+  fill: var(--fold);
+}
+
+.star {
+  fill: var(--pale);
+}
+
+:is(.lawn, .ring, .pipe, .data, .cord, .out, .beat, .ridge, .board) {
+  fill: none;
+  stroke: #1c2033;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lawn {
+  stroke: #465082;
+}
+
+.ring {
+  stroke: var(--teal);
+  stroke-width: 6;
+}
+
+.pipe {
+  stroke: #465082;
+  stroke-width: 13;
+}
+
+.data {
+  stroke: var(--teal);
+  stroke-width: 5;
+  stroke-dasharray: 3 7;
+}
+
+.cord {
+  stroke-width: 3;
+}
+
+.spent {
+  fill: #b7b0a5;
+}
+
+.light {
+  fill: #f3c26b80;
+}
+
+.light.first {
+  opacity: 0;
+}
+
+.out {
+  stroke: #c4452f;
+}
+
+.beat {
+  stroke: var(--teal);
+  stroke-width: 5;
+  stroke-dasharray: 100 100;
+}
+
+.case {
+  fill: none;
+  stroke: #1c2033;
+  stroke-width: 4;
+}
+
+.ridge {
+  stroke: #1c203359;
+  stroke-width: 3;
+}
+
+.dial {
+  fill: none;
+  stroke: #1c20332e;
+  stroke-width: 6;
+}
+
+.dial.warm {
+  stroke: #d2602f;
+  stroke-dasharray: 68 100;
+}

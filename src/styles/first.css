@@ -1,0 +1,158 @@
+/* The first screen: as tall as what the menu leaves of it, or more if the text needs it */
+.first {
+  display: grid;
+  gap: var(--g);
+  margin-top: var(--g);
+  min-height: clamp(30rem, 100svh - var(--name-h) - var(--bar) - 2 * var(--p) - var(--g), 50rem);
+  grid-template:
+    'title title photo tower' minmax(min-content, 1.45fr) 'facts talk photo tower' minmax(min-content, 1fr) / minmax(
+      0,
+      1fr
+    )
+    minmax(0, 1fr) var(--photo) var(--tower);
+}
+
+.title {
+  grid-area: title;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.title .arch {
+  flex: 1 1 0;
+  max-height: clamp(76px, 10.4vw, 160px);
+  align-self: flex-end;
+  width: 230px;
+  min-height: 0;
+  margin-bottom: auto;
+}
+
+.key {
+  fill: var(--key);
+}
+
+.role {
+  margin-top: 14px;
+  font-size: clamp(1.8125rem, min(3.1vw, 5.4svh), 3.375rem);
+  font-weight: 250;
+  font-stretch: 108%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.role b {
+  font-weight: 850;
+}
+
+.title p + p {
+  max-width: 35em;
+  margin-top: 16px;
+  font-size: clamp(1rem, 1.22vw, 1.1875rem);
+}
+
+.facts {
+  grid-area: facts;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: clamp(0.9375rem, 1.18vw, 1.09375rem);
+  line-height: 1.3;
+}
+
+dt {
+  font-weight: 750;
+}
+
+dd {
+  color: var(--muted);
+}
+
+a.talk {
+  grid-area: talk;
+  display: grid;
+  grid-template: 'ask go' 1fr 'big big' auto / 1fr auto;
+  line-height: 1.3;
+}
+
+.talk span {
+  grid-area: ask;
+  max-width: 11em;
+}
+
+.talk .go {
+  grid-area: go;
+  width: 34px;
+}
+
+.talk b {
+  grid-area: big;
+  font-size: clamp(1.6875rem, 2.7vw, 2.75rem);
+  font-weight: 850;
+  font-stretch: 108%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.talk:hover {
+  background: var(--fold);
+}
+
+/* The portrait stands in front of the monogram */
+.photo {
+  --t: calc(var(--photo) * 0.083);
+  --m: var(--pad);
+
+  grid-area: photo;
+  overflow: clip;
+  background: var(--teal);
+}
+
+.photo > * {
+  position: absolute;
+}
+
+.lintel,
+.pillar {
+  background: #1c2033;
+}
+
+.lintel {
+  inset: var(--m) var(--m) auto;
+  height: var(--t);
+}
+
+.post {
+  top: calc(var(--m) + 1.68 * var(--t));
+  bottom: 0;
+  left: var(--m);
+  width: var(--t);
+  background: var(--strong);
+}
+
+.brace {
+  top: calc(var(--m) + 1.68 * var(--t));
+  left: calc(var(--m) + var(--t) - 0.5px);
+  width: calc(100% - 2 * var(--m) - 4.5 * var(--t));
+  height: 62%;
+  fill: #17a09d;
+}
+
+.pillar {
+  top: calc(var(--m) + var(--t) - 0.5px);
+  bottom: 0;
+  right: calc(var(--m) + 1.6 * var(--t));
+  width: var(--t);
+}
+
+.photo img {
+  bottom: -2px;
+  right: calc(var(--m) + 0.55 * var(--t));
+  height: 85%;
+  width: auto;
+  max-width: calc(100% - var(--m) - 0.55 * var(--t));
+  object-fit: contain;
+  object-position: 100% 100%;
+}
