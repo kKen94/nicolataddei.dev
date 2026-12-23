@@ -49,11 +49,10 @@ put to the test, the jobs, the projects, a home run as a small data center, the 
 - **E1.** No request leaves for another site, the font included. No cookies, no analytics.
 - **E2.** The weight of each kind of file has a limit, and a build that goes over it fails.
 - **E3.** What goes online is what the checks have seen, byte by byte.
-- **E4.** A push to `main` reaches the site by itself, and an older version comes back with one command.
+- **E4.** A push to `main` reaches the site by itself, and an older version comes back by reverting a commit.
 
 ## 3. Constraints
 
-- One maintainer, no money spent on services.
+- One maintainer, and no money spent but for the address of the site.
 - The repository is public: only the project goes in it.
-- The site is served by a machine of mine, whose network stays closed: GitHub does not enter it and knows no password of
-  it. Which machine, and how it is reached, is not written here.
+- The site needs no server of mine, and publishing it needs no password and no key.

@@ -28,21 +28,8 @@ describe.each(requireFiles('.github/workflows'))('Given the workflow %s', file =
     expect(linesWith(file, /persist-credentials: false/)).toHaveLength(linesWith(file, /actions\/checkout@/).length);
   });
 
-  it('Then nothing can be written but the image', () => {
-    expect(linesWith(file, /: write\b/)).toEqual(['packages: write']);
-  });
-});
-
-describe('Given the image', () => {
-  it('Then what it starts from has a version and a digest', () => {
-    const bases = linesWith('Dockerfile', /^FROM /);
-
-    expect(bases.length).toBeGreaterThan(0);
-    expect(bases.filter(line => !/^FROM \S+:\d+\.\d+\.\d+[\w.-]*@sha256:[0-9a-f]{64}$/.test(line))).toEqual([]);
-  });
-
-  it('Then production publishes no port of the machine it runs on', () => {
-    expect(linesWith('compose.yaml', /ports:/)).toEqual([]);
+  it('Then nothing can be written but the site, whose deploy proves who it is with a token of its own', () => {
+    expect(linesWith(file, /: write\b/)).toEqual(['pages: write', 'id-token: write']);
   });
 });
 

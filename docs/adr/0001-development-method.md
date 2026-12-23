@@ -27,7 +27,7 @@ Option 2. The checks, all run by `npm run verify` on a machine and by the CI on 
   workflows and the documents;
 - the build with weight limits, and html-validate on the pages it writes.
 
-Then Playwright runs on the image of the site, in Chromium, Firefox, WebKit and an emulated iPhone, with axe.
+Then Playwright runs on the built site, in Chromium, Firefox, WebKit and an emulated iPhone, with axe.
 
 Conventional commits, checked by a commit hook with the staged files.
 

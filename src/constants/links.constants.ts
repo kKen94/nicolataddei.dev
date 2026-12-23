@@ -1,7 +1,10 @@
 import type { Language } from '#models';
 
-/** Where the site lives: search engines and link previews want whole addresses. */
-export const SITE_URL = 'https://nicolataddei.com';
+/**
+ * Where the site lives: search engines and link previews want whole addresses. The settings of GitHub Pages have the same
+ * name, as the custom domain (ADR 0007).
+ */
+export const SITE_URL = 'https://nicolataddei.dev';
 
 /** The list of the pages, for search engines. */
 export const SITEMAP_PATH = '/sitemap.xml';

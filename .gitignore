@@ -12,9 +12,6 @@ blob-report/
 .env
 .env.*
 
-# How one machine runs the image (compose.yaml): never in this public repository
-compose.override.yaml
-
 # Editors and operating system
 .idea/
 .vscode/

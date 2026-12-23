@@ -1,13 +1,13 @@
 # Contributing
 
 This is a personal page, so new content is mine to write. If something does not work or cannot be read,
-[open an issue](https://github.com/kKen94/nicolataddei.com/issues). Issues are public, so leave personal data out.
+[open an issue](https://github.com/kKen94/nicolataddei.dev/issues). Issues are public, so leave personal data out.
 
 The rest of this page is for those who work on the code.
 
 ## Development
 
-Requirements: Node.js 26 (the exact version is in `.nvmrc`) and npm; Docker for the end-to-end tests.
+Requirements: Node.js 26 (the exact version is in `.nvmrc`) and npm.
 
 ```sh
 npm ci              # install the exact versions of package-lock.json
@@ -28,7 +28,7 @@ npm run verify      # every check the CI runs before the end-to-end tests, in th
 | `npm run test:arch`      | only the architecture specs                                                             |
 | `npm run build`          | the site in `dist`; it stops if a kind of file weighs more than its budget              |
 | `npm run lint:pages`     | html-validate on the pages of `dist`                                                    |
-| `npm run e2e`            | Playwright on the image of the site, which it builds and starts by itself               |
+| `npm run e2e`            | Playwright on the site, which it builds and serves by itself                            |
 | `npm run smoke`          | only the `@smoke` tests; with `BASE_URL=http://…` they run against that address instead |
 | `npm run pictures`       | the icon as a PNG and the picture a link to the page shows, with the Chrome installed   |
 
@@ -76,10 +76,11 @@ runs `npm run verify` and the end-to-end tests on every push to `main` and on ev
 
 ## Release and rollback
 
-Every push to `main` that passes the checks and the end-to-end tests becomes an image, published by the CI to the GitHub
-container registry under its commit. The CI starts the published image, asks the server for every page, and only then
-moves the name `main` to it. The machine that will serve the site has to follow that name with `compose.yaml`: it is not
-set up yet, and [ADR 0005](docs/adr/0005-image-and-release.md) stays a proposal until it is.
+Every push to `main` that passes the checks and the end-to-end tests goes to GitHub Pages: the CI publishes the same
+files it has checked, then runs the `@smoke` tests on the published site ([ADR 0007](docs/adr/0007-github-pages.md)).
 
-To go back, put the image of an older commit in `SITE_IMAGE`, in the `.env` next to `compose.yaml`, and run
-`docker compose up --detach --wait`. Then revert the commit, so that `main` is right again.
+To go back, revert the commit and push: the older version goes through the same checks, and is online a few minutes
+later.
+
+The address of the site is written in two places, which must agree: `SITE_URL` in `src/constants/links.constants.ts`,
+and the custom domain in the settings of GitHub Pages.

@@ -64,6 +64,21 @@ test.describe('Given a visitor who opens the page', () => {
     });
   }
 
+  test('Then the browser takes nothing that is not a file of the site', async ({ page, complaints }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      const style = document.createElement('style');
+      style.textContent = 'body { display: none }';
+      document.head.append(style);
+    });
+
+    await expect.poll(() => complaints.join('\n')).toContain('The security policy stopped inline');
+    await expect(page.locator('body')).toBeVisible();
+    // A closed page has nothing more to say: these complaints were wanted.
+    await page.close();
+    complaints.length = 0;
+  });
+
   test('Then the flag leads to the page in the other language, and back', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Italiano' }).click();

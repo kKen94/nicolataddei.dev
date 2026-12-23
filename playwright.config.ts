@@ -1,15 +1,18 @@
 import { defineConfig, devices } from '@playwright/test';
 
+import { HOST, TEST_PORT } from './scripts/constants/build.constants.ts';
+
 /**
- * The end-to-end tests run against the image that goes to production, started by compose with its limits. With BASE_URL
- * set they run against that address instead, and start nothing: the CI does so with the image it has just built, and
- * runs the `@smoke` ones again on the image it has published.
+ * The end-to-end tests run on the build, served on this machine. With BASE_URL set they run against that address
+ * instead, and start nothing: the CI runs the `@smoke` ones that way on the published site, after every deploy.
  */
-const LOCAL_URL = 'http://127.0.0.1:4330';
-const runningUrl = process.env['BASE_URL'];
+const LOCAL_URL = `http://${HOST}:${TEST_PORT}`;
+const publishedUrl = process.env['BASE_URL'];
 
 /** The tests of the server's answers need no browser, so they run once. */
 const SERVER = /server\.spec\.ts$/;
+
+const SERVE = 'node scripts/serve.ts';
 
 export default defineConfig({
   testDir: 'e2e',
@@ -19,9 +22,9 @@ export default defineConfig({
   retries: 0,
   reporter: process.env['CI'] ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: runningUrl ?? LOCAL_URL,
+    baseURL: publishedUrl ?? LOCAL_URL,
     trace: 'retain-on-failure',
-    // The site is on this machine: what does not answer in this time will not answer.
+    // The pages are small and the server is near: what does not answer in this time will not answer.
     actionTimeout: 5000,
   },
   projects: [
@@ -31,15 +34,14 @@ export default defineConfig({
     { name: 'webkit', testIgnore: SERVER, use: { ...devices['Desktop Safari'] } },
     { name: 'iphone', testIgnore: SERVER, use: { ...devices['iPhone 15'] } },
   ],
-  ...(runningUrl
+  ...(publishedUrl
     ? {}
     : {
         webServer: {
-          command: 'npm run build && docker compose --file compose.yaml --file compose.local.yaml up --build',
+          // The CI has the files that its checks have seen. Elsewhere the last build may be older than the sources.
+          command: process.env['CI'] ? SERVE : `npm run build && ${SERVE}`,
           url: LOCAL_URL,
           reuseExistingServer: false,
-          // Compose stops the container only if it is asked to: killed, it would leave it running.
-          gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
         },
       }),
 });

@@ -46,10 +46,22 @@ describe.each(LANGUAGES)('Given the page in %s', language => {
     expect(valuesOf(page, 'link[rel=canonical]', 'href')).toEqual([SITE_URL + LANGUAGE_PATHS[language]]);
     expect(valuesOf(page, 'link[rel=alternate]', 'hreflang')).toEqual(['en', 'it', 'x-default']);
     expect(valuesOf(page, 'link[rel=alternate]', 'href')).toEqual([
-      'https://nicolataddei.com/',
-      'https://nicolataddei.com/it/',
-      'https://nicolataddei.com/',
+      'https://nicolataddei.dev/',
+      'https://nicolataddei.dev/it/',
+      'https://nicolataddei.dev/',
     ]);
+  });
+
+  it('Then it says what the browser may let it do, before it asks for any file', () => {
+    const [first, second] = page.head.children;
+
+    expect(first?.getAttribute('charset')).toBe('utf-8');
+    expect(second?.getAttribute('http-equiv')).toBe('Content-Security-Policy');
+    expect(second?.getAttribute('content')).toBe(
+      "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; " +
+        "font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; " +
+        "require-trusted-types-for 'script'; trusted-types 'none'",
+    );
   });
 
   it('Then a search result shows its title, a description, the icon and a large picture', () => {
@@ -66,7 +78,7 @@ describe.each(LANGUAGES)('Given the page in %s', language => {
   it('Then a link to it shows its title, the same description and a picture', () => {
     expect(contentOf(page, 'og:title')).toBe(TITLES[language]);
     expect(contentOf(page, 'og:url')).toBe(SITE_URL + LANGUAGE_PATHS[language]);
-    expect(contentOf(page, 'og:image')).toBe('https://nicolataddei.com/assets/preview.jpg');
+    expect(contentOf(page, 'og:image')).toBe('https://nicolataddei.dev/assets/preview.jpg');
     expect(contentOf(page, 'og:image:alt')).toBe(TEXTS[language]['first.portrait']);
     expect(contentOf(page, 'og:description')).toBe(contentOf(page, 'description'));
   });

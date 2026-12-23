@@ -41,6 +41,9 @@ export const BUDGETS = {
 export const HOST = '127.0.0.1';
 export const PORT = 4320;
 
+/** Where the end-to-end tests find the build: another port, so `npm start` can stay open. */
+export const TEST_PORT = 4330;
+
 /** The screen the preview picture is taken on: at this width the whole first screen fits its shape. */
 export const PREVIEW_SCREEN = { width: 1440, height: 756 } as const;
 

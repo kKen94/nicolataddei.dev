@@ -1,4 +1,4 @@
-import { ICON_SIZE, LANGUAGES, OWNER, PREVIEW_SIZE, SITE_URL } from '#constants';
+import { ICON_SIZE, LANGUAGES, OWNER, PREVIEW_SIZE, SECURITY_POLICY, SITE_URL } from '#constants';
 import { html, pageAddress } from '#helpers';
 import type { PageContext } from '#models';
 
@@ -24,6 +24,7 @@ const head = (context: PageContext): string => {
   return html`
     <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="${SECURITY_POLICY.join('; ')}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${t('meta.title')}</title>
     <meta name="description" content="${t('meta.description')}">

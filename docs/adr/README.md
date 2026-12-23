@@ -6,7 +6,7 @@ consequences. It avoids reopening, or silently undoing, a choice whose reason ha
 - **The number never changes.** A decision that changes is not rewritten: a new one is written, and the old one becomes
   "superseded by NNNN".
 - **Statuses:** _proposed_ (waiting for a yes), _accepted_, _superseded by NNNN_, _rejected_.
-- **The code cites the decision where it matters,** for example `(ADR 0005)`.
+- **The code cites the decision where it matters,** for example `(ADR 0007)`.
 
 | No.                                              | Decision                                                | Status               |
 | ------------------------------------------------ | ------------------------------------------------------- | -------------------- |
@@ -14,8 +14,9 @@ consequences. It avoids reopening, or silently undoing, a choice whose reason ha
 | [0002](0002-static-pages-without-a-framework.md) | Static pages written in TypeScript, without a framework | accepted, 2026-12-23 |
 | [0003](0003-drawings-written-in-code.md)         | The drawings: SVG written by functions, moved by CSS    | accepted, 2026-12-23 |
 | [0004](0004-two-languages-from-one-model.md)     | Two languages from one model, each at its address       | accepted, 2026-12-23 |
-| [0005](0005-image-and-release.md)                | The site is an image, which its machine comes to take   | proposed, 2026-12-23 |
+| [0005](0005-image-and-release.md)                | The site is an image, which its machine comes to take   | superseded by 0007   |
 | [0006](0006-base-versions.md)                    | The base versions: Node 26, TypeScript 6.0              | accepted, 2026-12-23 |
+| [0007](0007-github-pages.md)                     | The site is on GitHub Pages, at an address of its own   | accepted, 2026-12-23 |
 
 ## Template for a new ADR
 

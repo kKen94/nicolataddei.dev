@@ -8,9 +8,10 @@ const ABOUT_THE_TESTS = /^\[JavaScript Warning: .*\{file: "debugger eval code" l
 
 /**
  * The tests' own `test`, with two checks on in every one: no request leaves for another site, and the browser has
- * nothing to complain about, such as an error of the script, a missing file, or something the security policy stops.
+ * nothing to complain about, such as an error of the script, a missing file, or something the security policy stops. A
+ * test that makes it complain on purpose empties the list of the complaints.
  */
-export const test = base.extend<{ noInternet: undefined; noComplaints: undefined }>({
+export const test = base.extend<{ noInternet: undefined; complaints: string[] }>({
   noInternet: [
     async ({ context, baseURL }, use) => {
       const home = new URL(baseURL ?? 'http://invalid').origin;
@@ -27,7 +28,7 @@ export const test = base.extend<{ noInternet: undefined; noComplaints: undefined
     },
     { auto: true },
   ],
-  noComplaints: [
+  complaints: [
     async ({ page }, use) => {
       const complaints: string[] = [];
       page.on('pageerror', ({ message }) => complaints.push(message));
@@ -42,7 +43,7 @@ export const test = base.extend<{ noInternet: undefined; noComplaints: undefined
           reportError(new Error(`The security policy stopped ${blockedURI} (${violatedDirective})`));
         });
       });
-      await use(undefined);
+      await use(complaints);
       expect(complaints, 'what the browser complained about').toEqual([]);
     },
     { auto: true },

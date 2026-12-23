@@ -1,10 +1,10 @@
-# nicolataddei.com
+# nicolataddei.dev
 
 ![The first screen of the page: my name, what I do, my portrait and the places I have worked at](src/assets/preview.jpg)
 
-My CV as a web page, in English and Italian. Most of it moves, because a system is easier to understand when you can see
-it at work: pick a problem and watch how the design holds, or drag a hole of the spare part and see its outline and its
-measure follow.
+My CV as a web page, in English and Italian: **[nicolataddei.dev](https://nicolataddei.dev)**. Most of it moves, because
+a system is easier to understand when you can see it at work: pick a problem and watch how the design holds, or drag a
+hole of the spare part and see its outline and its measure follow.
 
 ## How it is made
 
@@ -19,8 +19,9 @@ measure follow.
   still for those who ask for less motion, and what the mouse can drag, the keyboard or a tap can move too.
 - **Easy to find.** Search engines get a title, a description and a profile made of what the page shows. Lighthouse
   gives it 100 for performance, accessibility, best practices and SEO.
-- **Checked.** The layers of the code, the texts of the two languages, the styles, the weight of the page and the
-  answers of the server have their tests, and the browsers try the page as its own server gives it.
+- **Checked.** The layers of the code, the texts of the two languages, the styles and the weight of the page have their
+  tests; Chromium, Firefox, WebKit and an emulated iPhone try the result. What passes goes online by itself, and is
+  tried once more there.
 
 ## Run it
 

@@ -39,7 +39,7 @@ describe.each(LANGUAGES)('Given what the page in %s says to a search engine', la
       mainEntity: {
         '@type': 'Person',
         name: 'Nicola Taddei',
-        image: 'https://nicolataddei.com/assets/portrait.webp',
+        image: 'https://nicolataddei.dev/assets/portrait.webp',
         description: page.querySelector('meta[name=description]')?.getAttribute('content'),
         sameAs: Object.values(PROFILE_LINKS),
       },
@@ -72,7 +72,7 @@ describe('Given what the two pages say', () => {
 
   it('Then only the first one names the site: Google reads its name nowhere else', () => {
     expect(english?.slice(1)).toEqual([
-      { '@type': 'WebSite', name: 'Nicola Taddei', url: 'https://nicolataddei.com/' },
+      { '@type': 'WebSite', name: 'Nicola Taddei', url: 'https://nicolataddei.dev/' },
     ]);
     expect(italian).toHaveLength(1);
   });

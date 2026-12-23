@@ -3,7 +3,7 @@ import { context } from 'esbuild';
 import { HOST, OUTPUT_FOLDER } from '../constants/build.constants.ts';
 
 /**
- * Serves the last build on this machine only, to look at it while working. The tests use the server of the image.
+ * Serves the last build on this machine only, to look at it while working and to try it in the browsers.
  *
  * @param port The port to listen on; with 0 the system gives a free one.
  * @param folder The build to serve.

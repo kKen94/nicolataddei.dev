@@ -1,6 +1,6 @@
 # 0005. The site is an image, which its machine comes to take
 
-- **Status:** proposed, 2026-12-23
+- **Status:** superseded by 0007
 - **Constraints:** a push to `main` reaches the site by itself; GitHub neither enters the network of the machine that
   serves the site nor knows a password of it
 

@@ -28,7 +28,7 @@ describe.each(DOCUMENTS)('Given the document %s', file => {
   });
 
   it('Then every file it names is there', () => {
-    const files = allOf(text, /`((?:src|scripts|e2e|docs|nginx)\/[\w./-]+)`/g);
+    const files = allOf(text, /`((?:src|scripts|e2e|docs)\/[\w./-]+)`/g);
 
     expect(files.filter(name => !exists(name))).toEqual([]);
   });
@@ -59,7 +59,7 @@ describe('Given the decisions', () => {
 
   it('Then the code cites only the ones that exist', () => {
     const cited = requireFiles()
-      .filter(file => /\.(ts|mts|js|css|conf|yaml|yml)$|Dockerfile$/.test(file))
+      .filter(file => /\.(ts|mts|js|css|yml)$/.test(file))
       .flatMap(file => allOf(readSource(file), /\bADR (\d{4})/g));
     const known = DECISIONS.map(file => basename(file).slice(0, 4));
 
