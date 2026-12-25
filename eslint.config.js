@@ -4,6 +4,7 @@ import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { importX } from 'eslint-plugin-import-x';
+import jsonc from 'eslint-plugin-jsonc';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
@@ -110,6 +111,13 @@ export default defineConfig(
     rules: {
       'max-lines-per-function': 'off',
     },
+  },
+  {
+    // The texts: a key is found by its name, and a new one has one place only. `npm run lint:fix` puts it there.
+    files: ['src/texts/*.json'],
+    plugins: { jsonc },
+    language: 'jsonc/json',
+    rules: { 'jsonc/sort-keys': ['error', 'asc', { caseSensitive: false }] },
   },
   prettier,
 );

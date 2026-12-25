@@ -18,7 +18,7 @@ npm run verify      # every check the CI runs before the end-to-end tests, in th
 | Command                  | What it does                                                                            |
 | ------------------------ | --------------------------------------------------------------------------------------- |
 | `npm run typecheck`      | TypeScript on the code of the browser (without Node's types) and on every other file    |
-| `npm run lint`           | ESLint and Stylelint                                                                    |
+| `npm run lint`           | ESLint and Stylelint; `npm run lint:fix` corrects what they can, then formats           |
 | `npm run format:check`   | Prettier; `npm run format` rewrites the files                                           |
 | `npm run secrets`        | secretlint: no keys or tokens in the files                                              |
 | `npm run check:circular` | madge: no circular imports                                                              |
@@ -45,8 +45,8 @@ The first `npm run e2e` on a machine needs the browsers: `npx playwright install
   hash of its content, and the page of each language is written with those names. The same sources always give the same
   files.
 - **Two languages:** `src/texts/en.json` and `src/texts/it.json`, flat keys such as `lab.title`. Both have the same
-  keys, in alphabetical order; a new text goes into both in the same change
-  ([ADR 0004](docs/adr/0004-two-languages-from-one-model.md)).
+  keys, in alphabetical order (`npm run lint:fix` puts a new one in its place); a new text goes into both in the same
+  change ([ADR 0004](docs/adr/0004-two-languages-from-one-model.md)).
 - **The drawings** are SVG written by functions. How they move is in `src/styles/keyframes.css` and
   `src/styles/motion.css`: the script only says when ([ADR 0003](docs/adr/0003-drawings-written-in-code.md)).
 - **Tests:** unit and architecture tests in `src/__tests__`, with the same folders as `src`; end-to-end tests in `e2e`,

@@ -29,8 +29,14 @@ describe('Given the texts of the page', () => {
     expect(requireFiles('src/texts').map(file => basename(file, '.json'))).toEqual([...LANGUAGES].sort());
   });
 
-  it.each(LANGUAGES)('Then %s has the keys of the others, in alphabetical order, each with a text', language => {
-    expect(Object.keys(TEXTS[language])).toEqual([...KEYS].sort());
+  it('Then the keys are in alphabetical order', () => {
+    const keys = KEYS.map(key => key.toLowerCase());
+
+    expect(keys, 'Run npm run lint:fix').toEqual([...keys].sort());
+  });
+
+  it.each(LANGUAGES)('Then %s has the keys of the others, in the same order, each with a text', language => {
+    expect(Object.keys(TEXTS[language])).toEqual(KEYS);
     expect(KEYS.filter(key => TEXTS[language][key].trim() === '')).toEqual([]);
   });
 
