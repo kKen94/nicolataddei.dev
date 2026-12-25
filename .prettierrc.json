@@ -13,6 +13,14 @@
       "options": {
         "proseWrap": "always"
       }
+    },
+    {
+      "files": "src/texts/*.json",
+      "options": {
+        "plugins": ["prettier-plugin-sort-json"],
+        "jsonRecursiveSort": true,
+        "jsonSortOrder": "{\"/.*/\":\"caseInsensitiveLexical\"}"
+      }
     }
   ]
 }

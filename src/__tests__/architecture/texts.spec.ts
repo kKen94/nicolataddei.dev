@@ -32,7 +32,7 @@ describe('Given the texts of the page', () => {
   it('Then the keys are in alphabetical order', () => {
     const keys = KEYS.map(key => key.toLowerCase());
 
-    expect(keys, 'Run npm run lint:fix').toEqual([...keys].sort());
+    expect(keys, 'Run npm run format').toEqual([...keys].sort());
   });
 
   it.each(LANGUAGES)('Then %s has the keys of the others, in the same order, each with a text', language => {
