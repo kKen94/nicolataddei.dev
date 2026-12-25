@@ -38,6 +38,10 @@
     grid-column: span 6;
   }
 
+  .links {
+    flex-direction: row;
+  }
+
   .lab {
     grid-template: 'head' auto 'map' auto 'list' auto / minmax(0, 1fr);
   }

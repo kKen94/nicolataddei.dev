@@ -1,5 +1,5 @@
 import { DECISION_LINKS, DEMO_LINKS, REPOSITORY_LINKS } from '#constants';
-import { arrowDrawing, glideDrawing, weekDrawing } from '#drawings';
+import { arrowDrawing, budgetDrawing, glideDrawing, weekDrawing } from '#drawings';
 import { html } from '#helpers';
 import type { PageContext, Translate } from '#models';
 
@@ -36,26 +36,32 @@ const decisions = (t: Translate): string => html`
 
 /** ngx-progress has no drawing: the styles make a small page that loads, with its bar and its spinner. */
 const progress = (t: Translate): string => html`
-  <article class="tile w4 card" data-play>
+  <article class="tile w3 card" data-play>
     <div class="art running"><span class="load"></span><span class="wheel"></span><span class="text"></span><span class="text"></span><span class="text"></span></div>
     <h3>ngx-progress</h3><p>${t('progress.text')}</p>
     <p class="links"><a href="${DEMO_LINKS.progress}">${t('progress.demo')}</a> ${code(t, REPOSITORY_LINKS.ngxProgress, 'ngx-progress')}</p>
   </article>`;
 
 const glissando = (t: Translate): string => html`
-  <article class="tile w4 card" data-play>${glideDrawing(t)}
+  <article class="tile w3 card" data-play>${glideDrawing(t)}
     <h3>Glissando</h3><p>${t('glissando.text')}</p>
     <p class="links"><a href="${DEMO_LINKS.glissando}">${t('glissando.open')}</a> ${code(t, REPOSITORY_LINKS.glissando, 'Glissando')}</p>
   </article>`;
 
 const menu = (t: Translate): string => html`
-  <article class="tile w4 card last" data-play>${weekDrawing(t)}
+  <article class="tile w3 card" data-play>${weekDrawing(t)}
     <h3>menu</h3><p>${t('recipes.text')}</p>
     <p class="links">${code(t, REPOSITORY_LINKS.menu, 'menu')} <a href="${REPOSITORY_LINKS.menu}/blob/main/docs/architecture.md">${t('recipes.architecture')}</a></p>
   </article>`;
 
+const bonplano = (t: Translate): string => html`
+  <article class="tile w3 card" data-play>${budgetDrawing(t)}
+    <h3>Bonplano</h3><p>${t('bonplano.text')}</p>
+    <p class="links">${code(t, REPOSITORY_LINKS.bonplano, 'Bonplano')} <a href="${REPOSITORY_LINKS.bonplano}/blob/main/docs/adr/0007-scoring-without-stars.md">${t('bonplano.choice')}</a></p>
+  </article>`;
+
 /**
- * The projects in the open: the libraries, the decisions in writing, and three things to try.
+ * The projects in the open: the libraries, the decisions in writing, and four projects with a drawing each.
  *
  * @param context The language, its texts and the files of the page.
  * @returns The section.
@@ -69,5 +75,6 @@ export const projectsSection = ({ t }: PageContext): string => html`
       ${progress(t)}
       ${glissando(t)}
       ${menu(t)}
+      ${bonplano(t)}
     </div>
   </section>`;

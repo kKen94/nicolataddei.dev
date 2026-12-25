@@ -145,6 +145,12 @@
     animation: pop 0.6s calc(0.2s + var(--n) * 0.36s) var(--smooth) both;
   }
 
+  .motion .slice {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.6s calc(0.3s + var(--n) * 0.4s) var(--smooth) both;
+  }
+
   .motion .food {
     transform-box: fill-box;
     transform-origin: center;

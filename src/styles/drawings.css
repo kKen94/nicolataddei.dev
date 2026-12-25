@@ -109,6 +109,11 @@
   font-size: 17px;
 }
 
+.budget text {
+  fill: var(--ink);
+  font-size: 40px;
+}
+
 .plate {
   fill: light-dark(#fffdf9, #3a4170);
 }

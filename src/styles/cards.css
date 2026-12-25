@@ -12,9 +12,11 @@
   margin-top: 8px;
 }
 
+/* Four cards in a row are narrow: the links go one under the other in all of them, so they stay in line */
 .links {
   display: flex;
-  flex-wrap: wrap;
+  flex-flow: column wrap;
+  align-items: flex-start;
   gap: 0 20px;
   font-weight: 650;
 }

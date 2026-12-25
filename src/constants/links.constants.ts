@@ -30,6 +30,7 @@ export const REPOSITORY_LINKS = {
   ngxProgress: `${PROFILE_LINKS.gitHub}/ngx-progress`,
   glissando: `${PROFILE_LINKS.gitHub}/glissando`,
   menu: `${PROFILE_LINKS.gitHub}/menu`,
+  bonplano: `${PROFILE_LINKS.gitHub}/bonplano`,
 } as const;
 
 /** The decision records the page leads to. */

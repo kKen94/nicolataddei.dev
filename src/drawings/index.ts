@@ -1,5 +1,6 @@
 export * from './arch.drawing.ts';
 export * from './arrow.drawing.ts';
+export * from './budget.drawing.ts';
 export * from './contract.drawing.ts';
 export * from './flag.drawing.ts';
 export * from './glide.drawing.ts';
