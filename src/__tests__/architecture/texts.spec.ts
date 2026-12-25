@@ -10,15 +10,15 @@ const KEYS = Object.keys(TEXTS.en) as TextKey[];
 
 /** The texts that are the same in both languages: the names of the products, and the words of the trade. */
 const SAME_IN_BOTH: readonly TextKey[] = [
-  'map.replica',
   'bridge.browser',
   'enel.role',
-  'skills.cloud-list',
-  'skills.backend-list',
+  'map.replica',
+  'skills.ai',
   'skills.apis-list',
+  'skills.backend-list',
+  'skills.cloud-list',
   'skills.frontend',
   'skills.testing-list',
-  'skills.ai',
 ];
 
 /** The tags of a text, without what they say: a translation has the same ones, in any order. */
@@ -29,8 +29,8 @@ describe('Given the texts of the page', () => {
     expect(requireFiles('src/texts').map(file => basename(file, '.json'))).toEqual([...LANGUAGES].sort());
   });
 
-  it.each(LANGUAGES)('Then %s has the keys of the others, in the same order, each with a text', language => {
-    expect(Object.keys(TEXTS[language])).toEqual(KEYS);
+  it.each(LANGUAGES)('Then %s has the keys of the others, in alphabetical order, each with a text', language => {
+    expect(Object.keys(TEXTS[language])).toEqual([...KEYS].sort());
     expect(KEYS.filter(key => TEXTS[language][key].trim() === '')).toEqual([]);
   });
 
