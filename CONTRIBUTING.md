@@ -71,8 +71,9 @@ The first `npm run e2e` on a machine needs the browsers: `npx playwright install
 ## Commits
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), such as
-`fix(map): Keep the label inside its box`. The hooks check the staged files and the message before each commit; the CI
-runs `npm run verify` and the end-to-end tests on every push to `main` and on every pull request.
+`fix(map): Keep the label inside its box`. Before each commit the hooks format the staged files with Prettier, then
+check them and the message; the CI runs `npm run verify` and the end-to-end tests on every push to `main` and on every
+pull request.
 
 ## Release and rollback
 
