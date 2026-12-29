@@ -44,5 +44,5 @@ export const DECISION_LINKS = {
 /** The projects, where they run. */
 export const DEMO_LINKS = {
   progress: 'https://kken94.github.io/ngx-progress/',
-  glissando: 'https://kken94.github.io/glissando/',
+  glissando: 'https://glissando.nicolataddei.dev/',
 } as const;
